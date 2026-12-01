@@ -13,11 +13,7 @@ import anime from "animejs";
 import { PlayerControls } from "../components/PlayerControls";
 import { SplashText } from "../components/SplashText";
 import { Cover } from "../components/Cover";
-import {
-  REVEAL_DURATION,
-  ROUND_LENGTH,
-  STAGE_SIZE,
-} from "../config";
+import { REVEAL_DURATION, ROUND_LENGTH, STAGE_SIZE } from "../config";
 import { GameContext } from "../services/useGame";
 import { usePlayer } from "../services/usePlayer";
 import { Track } from "../services/model";
@@ -30,7 +26,7 @@ import { slideRecordHome } from "./animations";
 
 import styles from "./Stage.module.css";
 
-const PAGE_TITLE = "Select album cover";
+const PAGE_TITLE = "Choose correct cover";
 
 const Stage = () => {
   const navigate = useNavigate();
@@ -43,11 +39,16 @@ const Stage = () => {
     useContext(GameContext)!;
   const { pause, toggle: togglePlayer } = usePlayer()!;
   const [{ progressOf, guessedIds }, progressAction] = useProgress();
-  const { stageTracks, mysteryTrack, trackCount, markAsPlayed, reshuffleStage } =
-    useTrackStore({
-      playlistId: params.playlistId,
-      guessedIds: () => guessedIds(params.playlistId),
-    });
+  const {
+    stageTracks,
+    mysteryTrack,
+    trackCount,
+    markAsPlayed,
+    reshuffleStage,
+  } = useTrackStore({
+    playlistId: params.playlistId,
+    guessedIds: () => guessedIds(params.playlistId),
+  });
   const { reset: resetPlayer, state: playerState, play } = usePlayer()!;
 
   const playlistTitle = () =>
@@ -197,7 +198,7 @@ const Stage = () => {
   // taps to continue. Only then does the record travel home.
   const revealCorrectAnswer = (askedTrack: Track) =>
     waitForContinue(askedTrack).then(
-      () => slideRecordHome(recordRef!).finished
+      () => slideRecordHome(recordRef!).finished,
     );
 
   // A miss is shown on the covers, not on the record: the pick is left where it

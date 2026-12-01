@@ -1,11 +1,11 @@
-import { useNavigate } from 'solid-app-router';
-import { createEffect } from 'solid-js';
-import { SwipeUpIcon } from '../assets/images/gestureIcons';
-import { Animate, AnimationType } from '../components/Animate';
-import { Footer } from '../components/Footer';
-import { SplashText } from '../components/SplashText';
+import { useNavigate } from "solid-app-router";
+import { createEffect } from "solid-js";
+import { SwipeUpIcon } from "../assets/images/gestureIcons";
+import { Animate, AnimationType } from "../components/Animate";
+import { Footer } from "../components/Footer";
+import { SplashText } from "../components/SplashText";
 
-import styles from './Splash.module.css';
+import styles from "./Splash.module.css";
 
 const Splash = () => {
   const navigate = useNavigate();
@@ -22,7 +22,7 @@ const Splash = () => {
         [Hammer.Tap],
       ],
     });
-    hammerStart.on('swipe tap', () => navigate('/gamelist'));
+    hammerStart.on("swipe tap", () => navigate("/gamelist"));
 
     return () => {
       hammerStart.destroy();
@@ -32,9 +32,7 @@ const Splash = () => {
   return (
     <>
       <section className={styles.splash__title}>
-        <SplashText subtitle="of your favourite songs">
-          Guess cover albums
-        </SplashText>
+        <SplashText subtitle="guess album covers">Play song</SplashText>
       </section>
       <Footer>
         <div ref={startRef} className={styles.splash__swipeStart}>
